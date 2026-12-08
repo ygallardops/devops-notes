@@ -63,6 +63,10 @@
 /* Cabecera y pestañas planas: borde en vez de sombra */
 .md-header, .md-tabs { box-shadow: none; }
 .md-header { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+/* Pestañas en oscuro: color secundario del portafolio, opaco (Material usa opacidad 0.7) */
+[data-md-color-scheme="slate"] .md-tabs__link { opacity: 1; color: #b2bdb9; }
+[data-md-color-scheme="slate"] .md-tabs__item--active .md-tabs__link,
+[data-md-color-scheme="slate"] .md-tabs__link:is(:hover, :focus) { color: #64c4ac; }
 .md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.6rem; width: auto; }
 
 /* Títulos con el peso y tracking del portafolio */
