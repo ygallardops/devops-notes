@@ -13,6 +13,7 @@
 | Tema | Nota |
 | --- | --- |
 | Azure · AKS | [Diagnóstico de pods](docs/azure/aks/troubleshooting-pods.md) |
+| Automatización · Python y Bash | [ops-automation: snapshots de EC2 y verificación HTTP](docs/automatizacion/ops-automation.md) |
 | Linux · Ansible | [Roles para varias distribuciones](docs/linux/ansible-roles-multidistro.md) |
 | Web · GitHub Pages | [Subdominio propio con Cloudflare](docs/web/github-pages-dominio-propio.md) |
 

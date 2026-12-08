@@ -33,6 +33,14 @@ Hoy trabajo en la Unidad de Registros Médicos de un hospital de EsSalud, en Tru
 
     [:octicons-arrow-right-24: Leer la nota](linux/ansible-roles-multidistro.md)
 
+-   :material-language-python:{ .lg } **Automatización operativa en Python y Bash**
+
+    <span class="badge">Automatización</span>
+
+    Limpieza de snapshots de EC2 con tres frenos de seguridad, verificación HTTP y pruebas con mocks que no tocan AWS.
+
+    [:octicons-arrow-right-24: Leer la nota](automatizacion/ops-automation.md)
+
 </div>
 
 Poco más, por ahora. Prefiero dejarlo así antes que anunciar secciones que no existen.

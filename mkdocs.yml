@@ -66,6 +66,8 @@ nav:
   - Inicio: index.md
   - Azure:
     - 'AKS & Troubleshooting': azure/aks/troubleshooting-pods.md
+  - Automatización:
+    - 'ops-automation: Python y Bash': automatizacion/ops-automation.md
   - Linux:
     - 'Roles de Ansible multidistribución': linux/ansible-roles-multidistro.md
   - Web:
