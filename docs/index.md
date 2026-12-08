@@ -1,4 +1,4 @@
-# Notas de troubleshooting en Azure
+# Notas de infraestructura
 
 Apuntes que recopilé mientras trabajaba en soporte y operación de infraestructura, en primer y segundo nivel, sobre Azure, AWS y on-premises. Son notas de estudio y consulta personal, no una guía de referencia ni un entregable profesional.
 { .lead }
@@ -16,6 +16,14 @@ Hoy trabajo en la Unidad de Registros Médicos de un hospital de EsSalud, en Tru
     Flujo de diagnóstico y comandos para Pods en CrashLoopBackOff, Pending o ImagePullBackOff.
 
     [:octicons-arrow-right-24: Leer la nota](azure/aks/troubleshooting-pods.md)
+
+-   :material-web:{ .lg } **GitHub Pages con dominio propio**
+
+    <span class="badge">Web</span>
+
+    Cómo pasé este sitio a un subdominio propio con Cloudflare: CNAME, DNS, certificado HTTPS y verificación.
+
+    [:octicons-arrow-right-24: Leer la nota](web/github-pages-dominio-propio.md)
 
 </div>
 

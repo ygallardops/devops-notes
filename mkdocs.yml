@@ -64,6 +64,8 @@ nav:
   - Inicio: index.md
   - Azure:
     - 'AKS & Troubleshooting': azure/aks/troubleshooting-pods.md
+  - Web:
+    - 'GitHub Pages con dominio propio': web/github-pages-dominio-propio.md
 
 # Enlaces del pie de página
 extra:
