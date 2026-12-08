@@ -1,8 +1,8 @@
 # Notas de troubleshooting en Azure
 
 [![Publicación](https://github.com/ygallardops/devops-notes/actions/workflows/deploy.yml/badge.svg)](https://github.com/ygallardops/devops-notes/actions/workflows/deploy.yml)
-[![Licencia MIT](https://img.shields.io/github/license/ygallardops/devops-notes)](LICENSE)
-[![Material for MkDocs](https://img.shields.io/badge/Material_for_MkDocs-526CFE?logo=MaterialForMkDocs&logoColor=white)](https://squidfunk.github.io/mkdocs-material/)
+[![Licencia MIT](.github/badges/licencia-mit.svg)](LICENSE)
+[![Material for MkDocs](.github/badges/material-for-mkdocs.svg)](https://squidfunk.github.io/mkdocs-material/)
 
 > **Notas de estudio, no un entregable profesional.** Apuntes que recopilé mientras trabajaba en soporte y operación de infraestructura. Los mantengo en público como consulta personal.
 
