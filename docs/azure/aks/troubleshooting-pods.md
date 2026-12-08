@@ -47,7 +47,3 @@ Indica que el scheduler no encuentra ningún nodo donde ubicar el pod.
 
 !!! warning "Ojo con los Recursos"
     Si definimos `resources.requests` muy altos (ej. 4GB RAM) y los nodos son pequeños (Standard_DS2_v2), el pod nunca se agendará.
-
-## 4. Automatización Relacionada
-
-Referencias opcionales a scripts de remediación, Playbooks de Ansible o pipelines de ajuste automático de recursos.
