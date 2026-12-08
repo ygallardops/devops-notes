@@ -1,6 +1,6 @@
 # Notas de infraestructura
 
-Apuntes que recopilé mientras trabajaba en soporte y operación de infraestructura, en primer y segundo nivel, sobre Azure, AWS y on-premises. Son notas de estudio y consulta personal, no una guía de referencia ni un entregable profesional.
+Apuntes de infraestructura: algunos los recopilé mientras trabajaba en soporte y operación, en primer y segundo nivel, sobre Azure, AWS y on-premises; otros salen de mis propios proyectos. Son notas de estudio y consulta personal, no una guía de referencia ni un entregable profesional.
 { .lead }
 
 Hoy trabajo en la Unidad de Registros Médicos de un hospital de EsSalud, en Trujillo, Perú, en automatización y mejora de procesos documentales. Lo que hago ahora está en [yersongallardo.com](https://yersongallardo.com).

@@ -1,10 +1,10 @@
-# Notas de troubleshooting en Azure
+# Notas de infraestructura
 
 [![Publicación](https://github.com/ygallardops/devops-notes/actions/workflows/deploy.yml/badge.svg)](https://github.com/ygallardops/devops-notes/actions/workflows/deploy.yml)
 [![Licencia MIT](.github/badges/licencia-mit.svg)](LICENSE)
 [![Material for MkDocs](.github/badges/material-for-mkdocs.svg)](https://squidfunk.github.io/mkdocs-material/)
 
-> **Notas de estudio, no un entregable profesional.** Apuntes que recopilé mientras trabajaba en soporte y operación de infraestructura. Los mantengo en público como consulta personal.
+> **Notas de estudio, no un entregable profesional.** Apuntes de infraestructura: algunos de mi trabajo en soporte y operación, otros de mis propios proyectos. Los mantengo en público como consulta personal.
 
 **Leer en línea:** [notas.yersongallardo.com](https://notas.yersongallardo.com/), con buscador y modo oscuro.
 
@@ -13,6 +13,7 @@
 | Tema | Nota |
 | --- | --- |
 | Azure · AKS | [Diagnóstico de pods](docs/azure/aks/troubleshooting-pods.md) |
+| Web · GitHub Pages | [Subdominio propio con Cloudflare](docs/web/github-pages-dominio-propio.md) |
 
 Por ahora es solo eso. Prefiero listar lo que existe antes que anunciar secciones vacías.
 
@@ -29,7 +30,7 @@ El sitio queda en `http://127.0.0.1:8000` y se recarga al editar cualquier archi
 
 ## Publicación
 
-Cada push a `main` ejecuta [`deploy.yml`](.github/workflows/deploy.yml): instala las dependencias, construye el sitio con MkDocs y lo publica en GitHub Pages.
+Cada push a `main` ejecuta [`deploy.yml`](.github/workflows/deploy.yml): instala las dependencias, construye el sitio con MkDocs y lo publica en GitHub Pages, en el subdominio `notas.yersongallardo.com`.
 
 ## Licencia
 
