@@ -6,7 +6,7 @@
 
 > **Notas de estudio, no un entregable profesional.** Apuntes que recopilé mientras trabajaba en soporte y operación de infraestructura. Los mantengo en público como consulta personal.
 
-**Leer en línea:** [ygallardops.github.io/devops-notes](https://ygallardops.github.io/devops-notes/), con buscador y modo oscuro.
+**Leer en línea:** [notas.yersongallardo.com](https://notas.yersongallardo.com/), con buscador y modo oscuro.
 
 ## Qué hay aquí
 
