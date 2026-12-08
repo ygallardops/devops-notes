@@ -9,27 +9,36 @@ repo_url: https://github.com/ygallardops/devops-notes
 theme:
   name: material
   language: es
+  font: false  # fuentes autoalojadas en assets/extra.css
+  logo: assets/images/yg-logo.svg
+  favicon: assets/images/favicon.svg
   palette:
-    # Modo Oscuro por defecto
-    - scheme: slate
-      primary: blue
-      accent: light blue
+    # Sigue la preferencia del sistema, como yersongallardo.com
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
-        name: Switch to light mode
-    - scheme: default
-      primary: blue
-      accent: light blue
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
-        name: Switch to dark mode
+        name: Cambiar a modo claro
   features:
     - navigation.tabs
     - navigation.sections
     - navigation.top
+    - navigation.footer
     - search.suggest
     - search.highlight
     - content.code.copy
+
+extra_css:
+  - assets/extra.css
 
 # Plugins para diagramas y búsqueda
 markdown_extensions:
@@ -46,19 +55,27 @@ markdown_extensions:
   - pymdownx.details
   - attr_list
   - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 # Menú de Navegación
 nav:
-  - Home: index.md
+  - Inicio: index.md
   - Azure:
     - 'AKS & Troubleshooting': azure/aks/troubleshooting-pods.md
 
-# Tus Redes Sociales (Footer)
+# Enlaces del pie de página
 extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/ygallardops
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/in/yrgg96/
+    - icon: fontawesome/solid/globe
+      link: https://yersongallardo.com
+      name: yersongallardo.com
     - icon: fontawesome/solid/envelope
-      link: mailto:ygallardops@proton.me
+      link: mailto:contacto@yersongallardo.com
+      name: contacto@yersongallardo.com
+copyright: Yerson Gallardo · Notas de estudio, no un entregable profesional · <a href="https://yersongallardo.com">yersongallardo.com</a>
