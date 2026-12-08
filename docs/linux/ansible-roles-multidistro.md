@@ -21,7 +21,38 @@ Cada rol separa tres cosas:
 | `vars/` | Datos que dependen del sistema: nombres de paquetes y servicios | No: `vars` tiene más prioridad que el inventario |
 | `defaults/` | Lo que el usuario puede cambiar: puertos, usuarios, opciones | Sí |
 
-## 2. Detenerse pronto si el sistema no está soportado
+## 2. Alpine: Python antes que los facts
+
+Ansible recoge los datos del servidor (facts) con el módulo `setup`, que necesita Python. Alpine no lo trae, así que el primer play desactiva esa recolección y el rol `bootstrap` la hace después de instalar Python:
+
+```yaml
+# site.yml
+- name: Base Server Configuration
+  hosts: all
+  become: true
+  gather_facts: false
+  roles: [bootstrap, common, security]
+```
+
+```yaml
+# roles/bootstrap/tasks/main.yml
+- name: Install Python on Alpine if missing
+  ansible.builtin.raw: >
+    if [ ! -e /usr/bin/python3 ] && command -v apk >/dev/null 2>&1;
+    then apk add --no-cache python3 && echo PYTHON_INSTALLED; fi
+  register: bootstrap_python
+  changed_when: "'PYTHON_INSTALLED' in bootstrap_python.stdout"
+
+- name: Gather facts now that Python is available
+  ansible.builtin.setup:
+```
+
+`raw` ejecuta el comando por SSH sin pasar por Python. Como todavía no hay facts, no se puede preguntar por `ansible_os_family`: el comando mismo decide si hay que instalar, buscando `apk`. En los demás sistemas no hace nada y no marca cambios.
+
+!!! note "Primera versión"
+    Antes, el rol filtraba con `when: ansible_os_family == 'Alpine'` y el play recogía los facts al inicio. En un Alpine sin Python fallaba antes de llegar a instalarlo.
+
+## 3. Detenerse pronto si el sistema no está soportado
 
 Antes de tocar nada, `common` y `docker` comprueban la familia del sistema:
 
@@ -37,7 +68,7 @@ Antes de tocar nada, `common` y `docker` comprueban la familia del sistema:
 
 Así el error dice qué pasó, en vez de fallar a mitad de camino con un paquete que no existe.
 
-## 3. Variables por sistema con `first_found`
+## 4. Variables por sistema con `first_found`
 
 Es el patrón central del repo. El rol busca el archivo de variables más específico que exista:
 
@@ -95,7 +126,7 @@ Con eso, la diferencia entre sistemas queda en datos y no en `when:` repartidos 
 
 Donde el gestor de paquetes no tiene un módulo genérico equivalente (refrescar la caché, por ejemplo), sí hay una tarea por familia: `apt`, `dnf`, `pacman`, `zypper` y `apk`.
 
-## 4. Repositorio de Docker firmado, sin `apt-key`
+## 5. Repositorio de Docker firmado, sin `apt-key`
 
 En Debian y Ubuntu, la clave GPG de Docker va a `/etc/apt/keyrings` y el repositorio la referencia con `signed-by`. `apt-key` está obsoleto porque confiaba en cualquier clave para cualquier repositorio.
 
@@ -118,7 +149,7 @@ La arquitectura sale de los facts: `x86_64` se traduce a `amd64` y lo demás a `
 
 En Arch, SUSE y Alpine se usa el Docker de los repositorios de la distribución, y en Amazon Linux 2023 el paquete `docker` propio de Amazon (`docker_configure_repository: false`).
 
-## 5. `daemon.json` con rotación de logs
+## 6. `daemon.json` con rotación de logs
 
 ```yaml
 docker_daemon_options:
@@ -133,7 +164,7 @@ docker_daemon_options:
 
 Sin `max-size`, el driver `json-file` deja crecer los logs de cada contenedor sin límite. El rol escribe el diccionario con `to_nice_json` y reinicia Docker por un handler solo si el archivo cambió.
 
-## 6. SSH: validar antes de guardar
+## 7. SSH: validar antes de guardar
 
 ```yaml
 - name: Configure SSH Daemon
@@ -146,7 +177,13 @@ Sin `max-size`, el driver `json-file` deja crecer los logs de cada contenedor si
 
 `validate` prueba la configuración nueva con `sshd -t` antes de reemplazar el archivo. Si tiene un error, el archivo original queda intacto y no se reinicia un `sshd` roto.
 
-## 7. Ejecución y CI
+El puerto de SSH se abre siempre en el firewall, aunque no esté en la lista de puertos permitidos. Si se cambia `security_ssh_port` y el firewall no lo abre, el servidor queda sin acceso:
+
+```yaml
+security_firewall_ports: "{{ (security_allowed_ports + [security_ssh_port | int]) | unique }}"
+```
+
+## 8. Ejecución y CI
 
 ```bash
 ansible-galaxy install -r collections/requirements.yml   # community.general y ansible.posix
