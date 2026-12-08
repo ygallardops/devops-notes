@@ -113,8 +113,10 @@ Con eso, la diferencia entre sistemas queda en datos y no en `when:` repartidos 
 === "RedHat.yml"
 
     ```yaml
+    # Sin curl: EL9 trae curl o curl-minimal, y pedir curl choca con curl-minimal.
+    # htop viene de EPEL, que el rol activa antes de instalar.
     common_cron_service: crond
-    common_packages: [curl, git, htop, vim-enhanced, iproute, ca-certificates, cronie]
+    common_packages: [git, htop, vim-enhanced, iproute, ca-certificates, cronie]
     ```
 
 === "Amazon-2023.yml"
@@ -191,4 +193,18 @@ ansible-playbook -i inventory.ini site.yml
 ansible-playbook -i inventory.ini site.yml --tags docker # solo un rol: las tareas llevan tags por rol
 ```
 
-Cada push a `main` ejecuta `ansible-lint site.yml` en GitHub Actions. El lint revisa estilo y buenas prácticas, pero no ejecuta los roles contra un servidor.
+Hay dos workflows en GitHub Actions:
+
+- `lint.yml` ejecuta `ansible-lint site.yml`. Revisa estilo y buenas prácticas, pero no ejecuta nada.
+- `test.yml` aplica los roles a contenedores de Alpine 3.20, Debian 12 y Rocky Linux 9, con la conexión `community.docker.docker`, y luego comprueba que haya Python, los paquetes base y Fail2Ban.
+
+```yaml
+- name: Run site.yml
+  run: |
+    ansible-playbook site.yml       -i "${{ matrix.name }},"       -c community.docker.docker -u root       -e ansible_become=false       --tags "${{ matrix.tags }}"
+```
+
+Los contenedores no arrancan systemd ni OpenRC, así que con `--tags` solo se ejecutan las tareas que no gestionan servicios: arranque, variables, caché e instalación de paquetes.
+
+!!! success "Lo que encontró la primera ejecución"
+    El lint pasaba, pero en Rocky 9 falló la instalación: `htop` no está en los repositorios base, sino en EPEL, y pedir `curl` chocaba con el `curl-minimal` que trae la imagen. Ninguno de los dos errores se ve sin ejecutar los roles.
