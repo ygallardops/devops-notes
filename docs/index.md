@@ -25,6 +25,14 @@ Hoy trabajo en la Unidad de Registros Médicos de un hospital de EsSalud, en Tru
 
     [:octicons-arrow-right-24: Leer la nota](web/github-pages-dominio-propio.md)
 
+-   :material-ansible:{ .lg } **Roles de Ansible para varias distribuciones**
+
+    <span class="badge">Linux</span>
+
+    Cómo un mismo rol sirve para Debian, Red Hat, Amazon Linux, Arch, SUSE y Alpine: variables por sistema, repositorio de Docker firmado y SSH validado.
+
+    [:octicons-arrow-right-24: Leer la nota](linux/ansible-roles-multidistro.md)
+
 </div>
 
 Poco más, por ahora. Prefiero dejarlo así antes que anunciar secciones que no existen.

@@ -13,6 +13,7 @@
 | Tema | Nota |
 | --- | --- |
 | Azure · AKS | [Diagnóstico de pods](docs/azure/aks/troubleshooting-pods.md) |
+| Linux · Ansible | [Roles para varias distribuciones](docs/linux/ansible-roles-multidistro.md) |
 | Web · GitHub Pages | [Subdominio propio con Cloudflare](docs/web/github-pages-dominio-propio.md) |
 
 Por ahora es solo eso. Prefiero listar lo que existe antes que anunciar secciones vacías.
