@@ -1,7 +1,7 @@
 site_name: Yerson Gallardo | Notas de infraestructura
 site_url: https://notas.yersongallardo.com/
 site_author: Yerson Gallardo
-site_description: Apuntes de troubleshooting en Azure recopilados durante mi trabajo en soporte de infraestructura.
+site_description: Apuntes de infraestructura: algunos de mi trabajo en soporte y operación, otros de mis propios proyectos. Notas de estudio, no un entregable profesional.
 
 repo_name: ygallardops/devops-notes
 repo_url: https://github.com/ygallardops/devops-notes
