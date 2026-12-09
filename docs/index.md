@@ -41,6 +41,14 @@ Hoy trabajo en la Unidad de Registros Médicos de un hospital de EsSalud, en Tru
 
     [:octicons-arrow-right-24: Leer la nota](automatizacion/ops-automation.md)
 
+-   :material-microsoft-windows:{ .lg } **Windows Update atascado**
+
+    <span class="badge">Windows</span>
+
+    Actualizaciones que nunca se descargaban por una política que dejó un debloat: diagnóstico, instalación manual filtrada y limpieza de la pantalla congelada.
+
+    [:octicons-arrow-right-24: Leer la nota](windows/windows-update-atascado.md)
+
 </div>
 
 Poco más, por ahora. Prefiero dejarlo así antes que anunciar secciones que no existen.

@@ -72,6 +72,8 @@ nav:
     - 'Roles de Ansible multidistribución': linux/ansible-roles-multidistro.md
   - Web:
     - 'GitHub Pages con dominio propio': web/github-pages-dominio-propio.md
+  - Windows:
+    - 'Windows Update atascado': windows/windows-update-atascado.md
 
 # Enlaces del pie de página
 extra:
