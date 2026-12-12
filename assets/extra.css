@@ -1,0 +1,115 @@
+/* Identidad de yersongallardo.com (portfolio/DESIGN.md) aplicada a MkDocs Material.
+   Fuentes autoalojadas (OFL, licencias en assets/fonts/). */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/source-sans-3-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/source-serif-4-latin.woff2") format("woff2");
+}
+
+:root {
+  --md-text-font: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --md-code-font: ui-monospace, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+}
+
+/* Claro: papel y tinta, un solo verde de marca */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #265f51;
+  --md-primary-fg-color--light: #1f5044;
+  --md-primary-fg-color--dark: #173d34;
+  --md-accent-fg-color: #1f5044;
+  --md-accent-fg-color--transparent: #e2efeb;
+  --md-default-bg-color: #f6f7f5;
+  --md-default-fg-color: #17201d;
+  --md-default-fg-color--light: #4c5b55;
+  --md-default-fg-color--lighter: #64716b;
+  --md-default-fg-color--lightest: #d6ddd9;
+  --md-typeset-color: #17201d;
+  --md-typeset-a-color: #265f51;
+  --md-code-bg-color: #eef1ef;
+  --md-footer-bg-color: #17201d;
+  --md-footer-bg-color--dark: #101614;
+}
+
+/* Oscuro: mismos tokens que la variante oscura del portafolio */
+[data-md-color-scheme="slate"] {
+  --md-hue: 160;
+  --md-primary-fg-color: #1e2522;
+  --md-primary-fg-color--light: #27302d;
+  --md-primary-fg-color--dark: #141a18;
+  --md-primary-bg-color: #eef1f0;
+  --md-accent-fg-color: #7dd4be;
+  --md-accent-fg-color--transparent: #1f3731;
+  --md-default-bg-color: #141a18;
+  --md-default-fg-color: #eef1f0;
+  --md-default-fg-color--light: #b2bdb9;
+  --md-default-fg-color--lighter: #939f99;
+  --md-default-fg-color--lightest: #323e38;
+  --md-typeset-color: #eef1f0;
+  --md-typeset-a-color: #64c4ac;
+  --md-code-bg-color: #1e2522;
+  --md-footer-bg-color: #0f1412;
+  --md-footer-bg-color--dark: #0b0f0d;
+}
+
+/* Cabecera y pestañas planas: borde en vez de sombra */
+.md-header, .md-tabs { box-shadow: none; }
+.md-header { border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+/* Pestañas en oscuro: color secundario del portafolio, opaco (Material usa opacidad 0.7) */
+[data-md-color-scheme="slate"] .md-tabs__link { opacity: 1; color: #b2bdb9; }
+[data-md-color-scheme="slate"] .md-tabs__item--active .md-tabs__link,
+[data-md-color-scheme="slate"] .md-tabs__link:is(:hover, :focus) { color: #64c4ac; }
+.md-header__button.md-logo img, .md-header__button.md-logo svg { height: 1.6rem; width: auto; }
+
+/* Títulos con el peso y tracking del portafolio */
+.md-typeset h1, .md-typeset h2, .md-typeset h3 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+.md-typeset h1 { font-size: 2.1em; line-height: 1.15; }
+
+/* Voz editorial en serif: solo el párrafo de entrada de la portada */
+.md-typeset .lead {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.15em;
+  line-height: 1.65;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Tarjetas: superficie, borde sutil, radio moderado, sin relieve fuerte */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgb(23 32 29 / 0.05);
+}
+[data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li { background: #fff; }
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li { background: #1e2522; }
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--md-typeset-a-color);
+  box-shadow: 0 1px 2px rgb(23 32 29 / 0.05);
+}
+
+/* Etiqueta tipo insignia */
+.md-typeset .badge {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: var(--md-accent-fg-color--transparent);
+  color: var(--md-typeset-a-color);
+}
+
+::selection { background: var(--md-accent-fg-color--transparent); }
