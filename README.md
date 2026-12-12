@@ -34,6 +34,10 @@ El sitio queda en `http://127.0.0.1:8000` y se recarga al editar cualquier archi
 
 Cada push a `main` ejecuta [`deploy.yml`](.github/workflows/deploy.yml): instala las dependencias, construye el sitio con MkDocs y lo publica en GitHub Pages, en el subdominio `notas.yersongallardo.com`.
 
+## Autor
+
+Yerson Gallardo. Más proyectos y casos de estudio en [yersongallardo.com](https://yersongallardo.com/).
+
 ## Licencia
 
 [MIT](LICENSE)
